@@ -812,7 +812,7 @@ html:root{--lg-tint:var(--card);--lg-tint2:var(--card);--lg-spec:transparent;--l
 html:root[data-theme=dark]{--lg-tint:var(--card);--lg-tint2:var(--card);--lg-spec:transparent;--lg-blur:none;--lg-hi:var(--line);--lg-edge:var(--line);--lg-edge2:var(--line);--lg-shadow:rgba(0,0,0,.25);--lg-input:var(--card)}
 html body::before{display:none}
 .cube3d{display:none!important}
-.stmt,.hz{display:none!important}
+.stmt{display:none!important}
 .eyb{display:none}
 html.lg-r header::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 header::before{background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
@@ -1150,7 +1150,7 @@ const vpl=(id,s,i)=>`<div class=vpl data-id='${id}'>${cv(id,s,i)}<button class=p
 document.addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(!b)return;const v=b.parentNode;v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`});
 /* 2+5: vídeos y shorts en un solo apartado, con portadas */
 const vidPage=d=>{const ch=(id,a)=>`<div class=chips id=${id}>${a.map((x,i)=>`<button class=chip aria-pressed=${i==0} data-f='${x[0]}'>${x[1]}</button>`).join('')}</div>`;
-return tabs('videos')+`<h1>Vídeos</h1><p class=lead>Shorts para repasar en un minuto y vídeos largos para ver un tema entero. Cada tarjeta abre su vídeo en YouTube.</p><div id=vp data-d='${d}'>`+ch('tg',[['','Todos'],['largo','Vídeos largos'],['short','Shorts']])+ch('sg',[['','Todas las asignaturas'],...uniq([...VS,...VK].map(x=>x[2])).map(x=>[x,x])])+
+return tabs('videos')+`<h1>Vídeos</h1><p class=lead>Shorts para repasar en un minuto y vídeos largos para ver un tema entero. Dale a cualquier tarjeta y el vídeo se reproduce aquí mismo.</p><div id=vp data-d='${d}'>`+ch('tg',[['','Todos'],['largo','Vídeos largos'],['short','Shorts']])+ch('sg',[['','Todas las asignaturas'],...uniq([...VS,...VK].map(x=>x[2])).map(x=>[x,x])])+
 `<div class=blk data-k=short><h2 class=sh>Shorts</h2><div class='cols reels'>${VS.map((r,i)=>`<a class='pil it' data-s='${r[2]}' target=_blank rel=noopener href='${YV(r[3])}'>${cv(r[3],r[2],i)}<span class=pl>▶</span><div class=ov><b>${r[0]}</b><small>${sub2(r)}</small></div></a>`).join('')}</div></div>`+
 `<div class=blk data-k=largo><h2 class=sh>Vídeos largos</h2><div class='cols cls'>${VK.map((k,i)=>`<a class='cl it' data-s='${k[2]}' target=_blank rel=noopener href='${YV(k[3])}'><div class=tn>${cv(k[3],k[2],i)}${k[4]?`<span class=dur>${k[4]}</span>`:''}</div><b>${k[0]}</b><br><span>${sub2(k)} ↗</span></a>`).join('')}</div></div></div>${soon}`};
 PG.videos=()=>vidPage('');PG.reels=()=>vidPage('short');PG.clases=()=>vidPage('largo');
@@ -1958,7 +1958,7 @@ Cuenta ➜ Account
 AppGrade convierte estudiar en un juego: sube de rango en cada asignatura, compite con tu colegio, comparte apuntes y deja que las empresas te descubran. ➜ AppGrade turns studying into a game: rank up in every subject, compete with your school, share notes and let companies discover you.
 Todo lo que necesitas entre clase y clase, hecho por estudiantes, profes y empresas de aquí. ➜ Everything you need between classes, made by students, teachers and companies from here.
 Tu marca, donde los estudiantes ya pasan el rato. Publica ofertas, patrocina contenido y llega al perfil que buscas. ➜ Your brand, where students already hang out. Post offers, sponsor content and reach the profile you're looking for.
-Shorts para repasar en un minuto y vídeos largos para ver un tema entero. Cada tarjeta abre su vídeo en YouTube. ➜ Shorts to review in a minute and long videos to watch a whole topic. Each card opens its video on YouTube.
+Shorts para repasar en un minuto y vídeos largos para ver un tema entero. Dale a cualquier tarjeta y el vídeo se reproduce aquí mismo. ➜ Shorts to review in a minute and long videos to watch a whole topic. Each card opens its video on YouTube.
 Publica ofertas, patrocina contenido y conoce a estudiantes de toda España antes de que terminen la carrera. ➜ Post offers, sponsor content and meet students from all over Spain before they finish university.
 Material escolar, libros, tecnología y estudios en el extranjero, ante estudiantes de 13 a 22 años de toda España. ➜ School supplies, books, technology and study abroad, in front of students aged 13 to 22 across Spain.
 Descubre talento por su rango, logros y progreso real en cada asignatura. Las empresas que fichan por ranking se promocionan en la app. ➜ Discover talent by rank, achievements and real progress in each subject. Companies that recruit by rank are promoted in the app.
@@ -2439,6 +2439,71 @@ set('#faq h2','Preguntas frecuentes');
 const un=q('#unete');if(un)un.insertAdjacentHTML('beforebegin',`<section id="equipo"><div class="wrap tm2"><div><h2>Quiénes somos</h2><p>Javier, Sergi, José Manuel, Marcos y Pedro. Estudiamos en la Escola Politècnica Superior de la UIB, en Palma.</p><p>AppGrade nació en la asignatura de Introducción a la Empresa. Queríamos la app que nos habría gustado tener en Bachillerato.</p><p class="uib">¿Quieres decirnos algo? Escríbenos a appgrade@gmail.com</p></div><div class="pols">${TM.map((t,i)=>`<figure class="pol" style="--r:${t[2]}deg;margin:0"><img src="${PH[i]}" alt="${t[0]}" loading="lazy"><b>${t[0]}</b><span>${t[1]}</span></figure>`).join('')}</div></div></section>`);
 const fb=q('.ft .fb p');if(fb)fb.textContent='Hecha por cinco estudiantes de la UIB para que estudiar cuente.';
 const fl=q('.ft a[href="#nosotros"]');if(fl)fl.parentElement.insertAdjacentHTML('beforebegin','<li><a href="#equipo">Quiénes somos</a></li>');
+})();
+</script>
+<style id="v21">
+/* v21: vuelve la galería de asignaturas con fotos (de la v16), sin el scroll pegajoso */
+.hz{height:auto!important;padding:72px 0 64px!important;position:relative}
+.hzk{position:static!important;height:auto!important;overflow:visible!important;gap:26px!important}
+.hzk h2{font-family:'Archivo',sans-serif!important}
+.hzk .hzsub{margin:-14px auto 0;padding:0 22px;max-width:1120px;width:100%;color:var(--mut,#5b6190)}
+.trk{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:4px 22px 18px!important;padding-left:max(22px,calc((100% - 1120px)/2 + 22px))!important;padding-right:max(22px,calc((100% - 1120px)/2 + 22px))!important;align-self:stretch;max-width:100%;scrollbar-width:thin}
+.tl{scroll-snap-align:start;width:min(68vw,280px)!important;border-radius:18px!important;box-shadow:0 10px 24px rgba(22,30,85,.14);transition:transform .25s}
+.tl:hover{transform:translateY(-4px)!important}
+.tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hzbtn{display:none}
+@media(min-width:900px){.hzbtn{display:flex;gap:10px;justify-content:flex-end;max-width:1120px;width:100%;margin:-72px auto 0;padding:0 22px}
+.hzbtn button{width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer}
+.hzbtn button:hover{background:#e8433c;border-color:#e8433c;color:#fff}}
+</style>
+<script id="v21js">
+(()=>{const z=document.getElementById('hz');if(!z)return;const h=z.querySelector('h2'),t=document.getElementById('trk');
+if(h&&!z.querySelector('.hzsub')){h.insertAdjacentHTML('afterend','<p class="hzsub">Desliza y elige la tuya: cada asignatura tiene su propio ranking.</p><div class="hzbtn"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Siguiente" data-d="1">→</button></div>');}
+z.addEventListener('click',e=>{const b=e.target.closest('.hzbtn button');if(b&&t)t.scrollBy({left:+b.dataset.d*300,behavior:'smooth'})});})();
+</script>
+<style id="v21yt">
+/* v21: vídeos de YouTube que se ven dentro de la web */
+.ytf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:2}
+.phone .reel>*:not(.ytf){display:none}
+.phone .reel{background:#000!important}
+#scr .ytwrap{position:absolute;inset:0;background:#000;display:flex;align-items:center}
+#scr .ytwrap{overflow:hidden}#scr .ytwrap.wide iframe{left:50%;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
+#scr .ytcap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 16px;background:linear-gradient(transparent,rgba(8,12,40,.92));color:#fff;font:700 .9rem/1.2 'Archivo',sans-serif;z-index:3;pointer-events:none}
+#ytm{position:fixed;inset:0;z-index:200;background:rgba(8,12,40,.88);display:none;align-items:center;justify-content:center;padding:20px}
+#ytm.on{display:flex}
+#ytm .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;max-height:86vh;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#ytm.v .box{width:auto;height:min(86vh,760px);aspect-ratio:9/16}
+#ytm iframe{width:100%;height:100%;border:0;display:block}
+#ytm .x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#e8433c;color:#fff;font-size:1.4rem;cursor:pointer;z-index:2}
+#ytm .yl{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;opacity:.8;font-size:.9rem}
+</style>
+<script id="v21ytjs">
+(()=>{
+const EMB=(id,o)=>'https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&modestbranding=1'+(o||'');
+const idOf=u=>{const m=(u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
+const fr=(id,o,c)=>`<iframe class="${c||'ytf'}" src="${EMB(id,o)}" title="Vídeo de YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+const shorts=(typeof VS!=='undefined'?VS:[]),longs=(typeof VK!=='undefined'?VK:[]);
+/* 1) móvil de la portada: un short de verdad, en bucle y sin sonido */
+const hero=document.querySelector('.hero .phone .reel')||document.querySelector('.phone .reel');
+const h0=shorts[0];
+if(hero&&h0){hero.insertAdjacentHTML('beforeend',fr(h0[3],'&autoplay=1&mute=1&loop=1&playlist='+h0[3]));const p=hero.closest('.phone');if(p)p.removeAttribute('role');}
+/* 2) móvil de la historia: short y vídeo completo de verdad en los dos primeros pasos */
+const scr=document.getElementById('scr'),steps=[...document.querySelectorAll('.story .stp')];
+const S1=shorts[2]||shorts[0],L1=longs[0];
+const want=()=>{const i=steps.findIndex(x=>x.classList.contains('on'));return i==0&&S1?['s',S1]:i==1&&L1?['l',L1]:null};
+let busy=false;
+const fix=()=>{if(!scr||busy)return;const w=want();if(!w)return;const cur=scr.querySelector('.ytwrap');if(cur&&cur.dataset.k==w[1][3])return;busy=true;
+scr.innerHTML=`<div class="ytwrap${w[0]=='l'?' wide':''}" data-k="${w[1][3]}">${fr(w[1][3],'&autoplay=1&mute=1&loop=1&playlist='+w[1][3],'ytf')}<div class="ytcap">${w[1][0]}</div></div>`;busy=false};
+if(scr){new MutationObserver(fix).observe(scr,{childList:true});steps.forEach(s=>new MutationObserver(fix).observe(s,{attributes:true,attributeFilter:['class']}));fix();}
+/* 3) cualquier enlace a YouTube se abre en un reproductor dentro de la web */
+document.body.insertAdjacentHTML('beforeend','<div id="ytm" role="dialog" aria-modal="true" aria-label="Reproductor de vídeo"><div class="box"></div><button class="x" aria-label="Cerrar vídeo">×</button><a class="yl" target="_blank" rel="noopener">Ver en YouTube ↗</a></div>');
+const M=document.getElementById('ytm'),B=M.querySelector('.box'),YL=M.querySelector('.yl');
+const close=()=>{M.classList.remove('on','v');B.innerHTML=''};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="youtube.com/watch"],a[href*="youtu.be/"],a[href*="youtube.com/shorts/"]');if(!a)return;const id=idOf(a.getAttribute('href'));if(!id)return;e.preventDefault();e.stopPropagation();
+const vertical=a.classList.contains('pil')||shorts.some(x=>x[3]==id&&!x[4]);
+M.classList.toggle('v',vertical);B.innerHTML=fr(id,'&autoplay=1','');YL.href='https://www.youtube.com/watch?v='+id;M.classList.add('on')},true);
+M.addEventListener('click',e=>{if(e.target===M||e.target.closest('.x'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
 </body>
