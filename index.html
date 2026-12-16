@@ -2479,7 +2479,7 @@ z.addEventListener('click',e=>{const b=e.target.closest('.hzbtn button');if(b&&t
 </style>
 <script id="v21ytjs">
 (()=>{
-const EMB=(id,o)=>'https://www.youtube.com/embed/'+id+'?playsinline=1&rel=0&modestbranding=1'+(o||'');
+const EMB=(id,o)=>'https://www.youtube.com/embed/'+id+'?playsinline=1&rel=0&modestbranding=1&enablejsapi=0&origin='+encodeURIComponent(location.origin)+(o||'').replace(/&origin=[^&]*/,'');
 const idOf=u=>{const m=(u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
 const fr=(id,o,c)=>`<iframe class="${c||'ytf'}" src="${EMB(id,o)}" title="Vídeo de YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
 const shorts=(typeof VS!=='undefined'?VS:[]),longs=(typeof VK!=='undefined'?VK:[]);
