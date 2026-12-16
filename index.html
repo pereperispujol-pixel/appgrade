@@ -2479,14 +2479,14 @@ z.addEventListener('click',e=>{const b=e.target.closest('.hzbtn button');if(b&&t
 </style>
 <script id="v21ytjs">
 (()=>{
-const EMB=(id,o)=>'https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&modestbranding=1'+(o||'');
+const EMB=(id,o)=>'https://www.youtube.com/embed/'+id+'?playsinline=1&rel=0&modestbranding=1'+(o||'');
 const idOf=u=>{const m=(u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
-const fr=(id,o,c)=>`<iframe class="${c||'ytf'}" src="${EMB(id,o)}" title="Vídeo de YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+const fr=(id,o,c)=>`<iframe class="${c||'ytf'}" src="${EMB(id,o)}" title="Vídeo de YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
 const shorts=(typeof VS!=='undefined'?VS:[]),longs=(typeof VK!=='undefined'?VK:[]);
 /* 1) móvil de la portada: un short de verdad, en bucle y sin sonido */
 const hero=document.querySelector('.hero .phone .reel')||document.querySelector('.phone .reel');
 const h0=shorts[0];
-if(hero&&h0){hero.insertAdjacentHTML('beforeend',fr(h0[3],'&autoplay=1&mute=1&loop=1&playlist='+h0[3]));const p=hero.closest('.phone');if(p)p.removeAttribute('role');}
+if(hero&&h0){hero.insertAdjacentHTML('beforeend',fr(h0[3],'&autoplay=1&mute=1&loop=1&playlist='+h0[3]+'&origin='+encodeURIComponent(location.origin)));const p=hero.closest('.phone');if(p)p.removeAttribute('role');}
 /* 2) móvil de la historia: short y vídeo completo de verdad en los dos primeros pasos */
 const scr=document.getElementById('scr'),steps=[...document.querySelectorAll('.story .stp')];
 const S1=shorts[2]||shorts[0],L1=longs[0];
